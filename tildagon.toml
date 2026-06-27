@@ -4,7 +4,7 @@ name = "Petals"
 
 # The submenu where your app should appear.
 # One of: "Badge", "Music", "Media", "Apps", "Games", "Background"
-category = "Badge"
+category = "Apps"
 
 # OPTIONAL: Same as above, for compatibility with older firmware
 # versions that can't handle categories introduced afterwards.
@@ -31,10 +31,10 @@ license = "Apache-2.0"
 url = "https://www.github.com/magicmonkey/petal-hexpansion-software"
 
 # Description of your app.  Maximum 140 characters!
-description = "App for driving your petal hexpansion(s). Find magicmonkey to obtain petals"
+description = "App for driving your petal hexpansion(s). Find magicmonkey to obtain petals."
 
 # Version number of your app.  If you push a commit where this number is
 # increased, we interpret this as a new version being released.
 #
 # Version number must be an string!
-version = "0.0.2"
+version = "0.0.3"
