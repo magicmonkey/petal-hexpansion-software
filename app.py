@@ -11,13 +11,15 @@ from system.hexpansion.events import HexpansionRemovalEvent, HexpansionInsertion
 from system.hexpansion.app import HexpansionManagerApp
 import time
 
-sys.path.insert(0, '/apps/petal')
-from led import petals
+from .led import petals
 
 def _discover_animations():
-    anim_dir = sys.path[0] + '/animations'
+    app_dir = '/apps/magicmonkey_petal_hexpansion_software'
+    anim_dir = app_dir + '/animations'
     discovered = []
     try:
+        if app_dir not in sys.path:
+            sys.path.insert(0, app_dir)
         for filename in sorted(os.listdir(anim_dir)):
             if filename.endswith('.py') and filename != '__init__.py':
                 module_name = filename[:-3]
