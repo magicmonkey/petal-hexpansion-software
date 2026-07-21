@@ -23,31 +23,35 @@ OUTER  = 4
 MIDDLE = 64
 INNER  = 2
 
-led_brightness = [
-    OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, OUTER, 
-    MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, MIDDLE, 
-    INNER, INNER, INNER, INNER, INNER, 
-]
+NUM_PORTS = 6
+
+# Number of LEDs in each concentric band of a petal
+OUTER_COUNT  = 19
+MIDDLE_COUNT = 12
+INNER_COUNT  = 5
+
+# Band boundaries within the flat 0..35 LED index space used by led()/led_map
+OUTER_START  = 0
+MIDDLE_START = OUTER_START + OUTER_COUNT
+INNER_START  = MIDDLE_START + MIDDLE_COUNT
+TOTAL_COUNT  = INNER_START + INNER_COUNT
+
+led_brightness = (
+    [OUTER] * OUTER_COUNT + [MIDDLE] * MIDDLE_COUNT + [INNER] * INNER_COUNT
+)
 
 
-class petals:
+class Petals:
 
     def __init__(self):
-        self.petals = [
-            False,
-            False,
-            False,
-            False,
-            False,
-            False,
-        ]
+        self.petals = [None] * NUM_PORTS
 
     def set_petal(self, petal, num):
         self.petals[num] = petal
         self._setup_pins(num)
 
     def remove_petal(self, num):
-        self.petals[num] = False
+        self.petals[num] = None
 
     def _setup_pins(self, port):
         gpio = self.petals[port]
@@ -76,7 +80,7 @@ class petals:
         else:
             b = brt + 32
 
-        for petal in range(6):
+        for petal in range(NUM_PORTS):
             self._send(petal, 0x66, b)
 
     def all_led_off(self):
@@ -85,61 +89,62 @@ class petals:
         self.all_led_inner_off()
 
     def all_led_outer_on(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_outer_on(p)
 
     def all_led_outer_off(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_outer_off(p)
 
     def all_led_middle_on(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_middle_on(p)
 
     def all_led_middle_off(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_middle_off(p)
 
     def all_led_inner_on(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_inner_on(p)
 
     def all_led_inner_off(self):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_inner_off(p)
 
     def one_led_on(self, i):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_on(p, i)
 
     def one_led_off(self, i):
-        for p in range(6):
+        for p in range(NUM_PORTS):
             self.led_off(p, i)
 
+    def _band_on(self, port, start, count):
+        for i in range(start, start + count):
+            self.led_on(port, i)
+
+    def _band_off(self, port, start, count):
+        for i in range(start, start + count):
+            self.led_off(port, i)
 
     def led_outer_on(self, port):
-        for i in range(19):
-            self.led_on(port, i)
+        self._band_on(port, OUTER_START, OUTER_COUNT)
 
     def led_outer_off(self, port):
-        for i in range(19):
-            self.led_off(port, i)
+        self._band_off(port, OUTER_START, OUTER_COUNT)
 
     def led_middle_on(self, port):
-        for i in range(19, 19+12):
-            self.led_on(port, i)
+        self._band_on(port, MIDDLE_START, MIDDLE_COUNT)
 
     def led_middle_off(self, port):
-        for i in range(19, 19+12):
-            self.led_off(port, i)
+        self._band_off(port, MIDDLE_START, MIDDLE_COUNT)
 
     def led_inner_on(self, port):
-        for i in range(19+12, 19+12+5):
-            self.led_on(port, i)
+        self._band_on(port, INNER_START, INNER_COUNT)
 
     def led_inner_off(self, port):
-        for i in range(19+12, 19+12+5):
-            self.led_off(port, i)
+        self._band_off(port, INNER_START, INNER_COUNT)
 
     def led_on(self, port, num):
         self.led(port, num, 0xff)

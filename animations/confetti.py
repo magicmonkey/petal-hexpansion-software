@@ -1,37 +1,34 @@
 import asyncio
 import random
 
+from led import OUTER_COUNT, MIDDLE_COUNT, INNER_COUNT, OUTER_START, MIDDLE_START, INNER_START
+
 NAME = "Confetti"
 
-INNER_BAND_COUNT = 5
-MIDDLE_BAND_COUNT = 12
-OUTER_BAND_COUNT = 19
-
 band_count = {
-    0: OUTER_BAND_COUNT,
-    1: MIDDLE_BAND_COUNT,
-    2: INNER_BAND_COUNT,
+    0: OUTER_COUNT,
+    1: MIDDLE_COUNT,
+    2: INNER_COUNT,
 }
 
 band_offset = {
-    0: 0,
-    1: OUTER_BAND_COUNT,
-    2: OUTER_BAND_COUNT + MIDDLE_BAND_COUNT,
+    0: OUTER_START,
+    1: MIDDLE_START,
+    2: INNER_START,
 }
-
-active_leds = {}
 
 async def anim(petals):
     # clean sheet to start
     petals.all_led_off()
+    active_leds = {}
 
     # main loop
     while(True):
         await asyncio.sleep_ms(100)
-        led_random(petals)
-        decay(petals)
+        led_random(petals, active_leds)
+        decay(petals, active_leds)
 
-def led_random(petals):
+def led_random(petals, active_leds):
     # pick a band (outer, middle, inner)
     band = random.randint(0,2)
     # pick an LED
@@ -41,11 +38,10 @@ def led_random(petals):
     petals.one_led_on(led)
     active_leds[led] = 5 + random.randint(0, 10) # TTL
 
-def decay(petals):
+def decay(petals, active_leds):
     # reduce TTL, turn off and delist if zero
     for led in list(active_leds):
         active_leds[led] -= 1
         if active_leds[led] < 1:
             del active_leds[led]
             petals.one_led_off(led)
-

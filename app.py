@@ -11,7 +11,7 @@ from system.eventbus import eventbus
 from system.hexpansion.events import HexpansionRemovalEvent, HexpansionInsertionEvent
 from system.hexpansion.app import HexpansionManagerApp
 
-from .led import petals
+from .led import Petals
 from .config import PetalConfig
 
 def _discover_animations():
@@ -47,7 +47,7 @@ class PetalApp(App):
             self)
         self.button_states = Buttons(self)
 
-        self.petals = petals()
+        self.petals = Petals()
         self.scan_for_petals()
 
         self.notification = None
@@ -79,11 +79,8 @@ class PetalApp(App):
         self.run_animation(self.petal_config.config['animation'])
 
     def select_handler(self, item, position):
-        if item[:8] == 'Auto-run':
-            if self.petal_config.config['run_on_startup']:
-                self.petal_config.save_autorun(False)
-            else:
-                self.petal_config.save_autorun(True)
+        if position == len(self.animations):
+            self.petal_config.save_autorun(not self.petal_config.config['run_on_startup'])
             self.update_autorun()
             self.make_menu()
         else:
@@ -127,6 +124,9 @@ class PetalApp(App):
             with open("/autoexec.bat", "w") as file:
                 file.write("Petals")
         else:
-            os.remove("/autoexec.bat")
+            try:
+                os.remove("/autoexec.bat")
+            except OSError:
+                pass  # already absent
 
 __app_export__ = PetalApp

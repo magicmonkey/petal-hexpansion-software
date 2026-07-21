@@ -16,8 +16,8 @@ def load_config():
     return merged
 
 def save_config(config):
-	settings.set(CONFIG_KEY, config)
-	settings.save()
+    settings.set(CONFIG_KEY, config)
+    settings.save()
 
 class PetalConfig:
     def __init__(self):
