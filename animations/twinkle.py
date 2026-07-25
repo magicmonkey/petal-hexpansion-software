@@ -1,7 +1,7 @@
 import asyncio
 import random
 
-from led import OUTER_COUNT, MIDDLE_COUNT, INNER_COUNT, OUTER_START, MIDDLE_START, INNER_START, NUM_PORTS
+from ..led import OUTER_COUNT, MIDDLE_COUNT, INNER_COUNT, OUTER_START, MIDDLE_START, INNER_START, NUM_PORTS
 
 NAME = "Twinkle"
 # Based on confetti.py

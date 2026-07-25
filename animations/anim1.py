@@ -7,4 +7,3 @@ async def anim(petals):
     await asyncio.sleep_ms(1000)
     petals.all_led_off()
 
-

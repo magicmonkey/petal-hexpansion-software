@@ -88,6 +88,11 @@ class Petals:
         self.all_led_middle_off()
         self.all_led_inner_off()
 
+    def all_led_on(self):
+        self.all_led_outer_on()
+        self.all_led_middle_on()
+        self.all_led_inner_on()
+
     def all_led_outer_on(self):
         for p in range(NUM_PORTS):
             self.led_outer_on(p)

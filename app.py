@@ -9,34 +9,35 @@ from events.input import Buttons, BUTTON_TYPES
 from system.hexpansion.config import HexpansionConfig
 from system.eventbus import eventbus
 from system.hexpansion.events import HexpansionRemovalEvent, HexpansionInsertionEvent
+from events.custom import CustomEvent
 from system.hexpansion.app import HexpansionManagerApp
+from system.capabilities.utils import get_running_apps_by_capability
+from system.launcher.utils import APP_DIR
 
 from .led import Petals
 from .config import PetalConfig
+from . import animations
 
 def _discover_animations():
-    print("Discovering animations...")
-    app_dir = '/apps/magicmonkey_petal_hexpansion_software'
-    anim_dir = app_dir + '/animations'
-    discovered = []
-    try:
-        if app_dir not in sys.path:
-            sys.path.insert(0, app_dir)
-        for filename in sorted(os.listdir(anim_dir)):
-            if filename.endswith('.py') and filename != '__init__.py':
-                module_name = filename[:-3]
-                top = __import__('animations.' + module_name)
-                module = getattr(top, module_name)
-                name = getattr(module, 'NAME', module_name)
-                print(f"- Found {name}")
-                discovered.append((name, module))
-    except OSError:
-        pass
-    print("Discovery done")
+    # Hard-code these.  It used to auto-discover, but the filesystem
+    # is _soooo_ slow that it made it look like the app wasn't starting
+    print(dir(animations))
+    discovered = [
+        ("Simple", animations.anim1),
+        ("Wheel", animations.anim2),
+        ("Dual wheel", animations.anim3),
+        ("Confetti", animations.confetti),
+        ("Rainbows", animations.rainbow),
+        ("Twinkle", animations.twinkle),
+    ]
     return discovered
 
 class PetalApp(App):
     def __init__(self):
+        eventbus.on_async(
+            CustomEvent,
+            self.handle_custom_event,
+            self)
         eventbus.on(
             HexpansionInsertionEvent,
             self.handle_hexpansion_insertion,
@@ -59,6 +60,7 @@ class PetalApp(App):
 
         self.menu = None
         self.make_menu()
+
         super().__init__()
 
     def make_menu(self):
@@ -118,6 +120,16 @@ class PetalApp(App):
         self.menu.draw(ctx)
         if self.notification:
             self.notification.draw(ctx)
+
+    async def handle_custom_event(self, evt):
+
+        print("Petals: got a custom event, running alert animation")
+        if self.current_anim_task is not None:
+            self.current_anim_task.cancel()
+    
+        self.petals.all_led_off()
+        await animations.alert.anim(self.petals)
+        self.start_default_animation()
 
     def update_autorun(self):
         if self.petal_config.config['run_on_startup']:

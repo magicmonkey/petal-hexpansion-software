@@ -1,0 +1,13 @@
+{
+	"metadata": {
+		"capabilities": [
+			{
+				"required": false,
+				"feature": {
+					"type": "Capability",
+					"identifier": "https://tildagon.badge.emfcamp.org/capabilities/notification"
+				}
+			}
+		]
+	}
+}
