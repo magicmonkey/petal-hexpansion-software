@@ -11,7 +11,7 @@
     "license": "Apache-2.0",
     "url": "https://www.github.com/magicmonkey/petal-hexpansion-software",
     "description": "App for driving your petal hexpansion(s). Find magicmonkey to obtain petals.",
-    "version": "0.0.12",
+    "version": "0.0.13",
     "capabilities": [
       {
         "required": false,
