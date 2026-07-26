@@ -1,13 +1,24 @@
 {
-	"metadata": {
-		"capabilities": [
-			{
-				"required": false,
-				"feature": {
-					"type": "Capability",
-					"identifier": "https://tildagon.badge.emfcamp.org/capabilities/notification"
-				}
-			}
-		]
-	}
+  "app": {
+    "name": "Petals",
+    "category": "Apps"
+  },
+  "entry": {
+    "class": "PetalApp"
+  },
+  "metadata": {
+    "author": "magicmonkey",
+    "license": "Apache-2.0",
+    "url": "https://www.github.com/magicmonkey/petal-hexpansion-software",
+    "description": "App for driving your petal hexpansion(s). Find magicmonkey to obtain petals.",
+    "version": "0.0.11",
+    "capabilities": [
+      {
+        "feature": {
+          "type": "Capability",
+          "identifier": "https://tildagon.badge.emfcamp.org/capabilities/notification"
+        }
+      }
+    ]
+  }
 }
