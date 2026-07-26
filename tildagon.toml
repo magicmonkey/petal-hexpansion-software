@@ -37,7 +37,7 @@ description = "App for driving your petal hexpansion(s). Find magicmonkey to obt
 # increased, we interpret this as a new version being released.
 #
 # Version number must be an string!
-version = "0.0.8"
+version = "0.0.10"
 
 [[metadata.capabilities]]
 feature = { type = "Capability", identifier = "https://tildagon.badge.emfcamp.org/capabilities/notification" }
